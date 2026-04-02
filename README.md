@@ -120,9 +120,12 @@ python scripts/test_mobile_sr.py --stage 2
 ### 5. 常见迁移注意事项
 
 - 不要直接迁移旧机器上的 `venv/`，跨机器通常不稳定。
+- 推荐优先使用 `Python 3.12`。如果新机器的 Python 版本不同，`requirements.txt` 中的部分固定版本可能无法直接安装。
 - 如果新机器不是 macOS Apple Silicon，`torch`、`torchvision`、`torchaudio` 可能需要按平台重新安装。
 - `scripts/run_gan_baseline.py` 在缺少 `models/RealESRGAN_x4plus.pth` 时会尝试自动下载该权重。
 - `Mobile-SRNet` 和 student 权重不会自动下载，建议继续通过网盘分发。
+- `scripts/batch_test_student.py` 除了本地 student 权重外，还会在线加载 `stabilityai/stable-diffusion-x4-upscaler` 的基础 pipeline，因此首次运行需要联网。
+- `scripts/train_mobile_sr_gan.py` 会尝试加载 `VGG11_Weights.IMAGENET1K_V1`，首次运行时通常也需要联网下载 torchvision 预训练权重。
 
 ## 数据与模型下载
 
@@ -219,6 +222,10 @@ python scripts/run_final_eval.py
 ```bash
 python scripts/batch_test_student.py
 ```
+
+额外说明：
+
+- 首次运行通常需要联网下载 `StableDiffusionUpscalePipeline` 的基础模型。
 
 输出目录：
 

@@ -14,6 +14,13 @@ if ! command -v "${PYTHON_BIN}" >/dev/null 2>&1; then
   exit 1
 fi
 
+PYTHON_VERSION="$("${PYTHON_BIN}" -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')"
+echo "Detected Python version: ${PYTHON_VERSION}"
+
+if [ "${PYTHON_VERSION}" != "3.12" ]; then
+  echo "Warning: this project is tested with Python 3.12; other versions may fail to install some pinned packages." >&2
+fi
+
 if [ ! -d "${VENV_DIR}" ]; then
   echo "Creating virtual environment at ${VENV_DIR}"
   "${PYTHON_BIN}" -m venv "${VENV_DIR}"
