@@ -16,7 +16,7 @@ current_script_path = os.path.abspath(__file__)
 project_root = os.path.dirname(os.path.dirname(current_script_path))
 
 # 核心路径
-student_model_path = os.path.join(project_root, "models", "student_distilled_quick_test") 
+student_model_path = os.path.join(project_root, "models", "student_distilled_quick_test")
 input_dir = os.path.join(project_root, "data", "test_lr")          # 你的 13 张低清图
 output_dir = os.path.join(project_root, "data", "test_results_student") # 结果存这里
 

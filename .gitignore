@@ -1,4 +1,13 @@
 venv/
 data/
-models/
+models/*
+!models/student_distilled_quick_test/
+models/student_distilled_quick_test/*
+!models/student_distilled_quick_test/config.json
 .DS_Store
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+scripts/__pycache__/
+models/__pycache__/
